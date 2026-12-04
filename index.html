@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سوق القطع المستعملة</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f8;
+      color: #222;
+    }
+    header {
+      background: #1f4e79;
+      color: #fff;
+      padding: 16px;
+      text-align: center;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 16px;
+      justify-content: center;
+    }
+    .controls input, .controls select {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      padding: 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .price { color: #1a7f37; font-weight: bold; font-size: 18px; }
+    .meta { font-size: 14px; color: #555; margin: 6px 0; }
+    .verified { color: #1f4e79; font-size: 13px; }
+    button {
+      background: #1f4e79;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button.report { background: #a33; }
+    .empty { text-align: center; padding: 30px; color: #777; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>سوق القطع المستعملة</h1>
+  <p>اشترِ وبِع القطع المستعملة بأمان</p>
+</header>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="ابحث عن قطعة...">
+  <select id="category">
+    <option value="all">كل التصنيفات</option>
+    <option value="car">قطع سيارات</option>
+    <option value="phone">موبايلات</option>
+    <option value="computer">كمبيوتر</option>
+    <option value="home">أجهزة منزلية</option>
+  </select>
+</div>
+
+<div class="grid" id="listings"></div>
+
+<script>
+  // بيانات تجريبية مؤقتاً، وستأتي لاحقاً من قاعدة البيانات
+  const items = [
+    { id: 1, title: "شاشة لاب توب 15 بوصة", category: "computer", price: 1200, condition: "حالة جيدة", city: "القاهرة", verified: true },
+    { id: 2, title: "بطارية آيفون 11", category: "phone", price: 650, condition: "مستعملة بحالة ممتازة", city: "الإسكندرية", verified: false },
+    { id: 3, title: "فلتر زيت تويota كورولا", category: "car", price: 180, condition: "جديد غير مستعمل", city: "الجيزة", verified: true },
+    { id: 4, title: "موتور غسالة ملابس", category: "home", price: 900, condition: "يعمل بكفاءة", city: "المنصورة", verified: false }
+  ];
+
+  const listingsEl = document.getElementById("listings");
+  const searchEl = document.getElementById("search");
+  const categoryEl = document.getElementById("category");
+
+  function render() {
+    const q = searchEl.value.trim().toLowerCase();
+    const cat = categoryEl.value;
+
+    const filtered = items.filter(item =>
+      item.title.toLowerCase().includes(q) &&
+      (cat === "all" || item.category === cat)
+    );
+
+    if (filtered.length === 0) {
+      listingsEl.innerHTML = '<div class="empty">لا توجد نتائج مطابقة</div>';
+      return;
+    }
+
+    listingsEl.innerHTML = filtered.map(item => `
+      <div class="card">
+        <h3>${item.title}</h3>
+        <div class="price">${item.price} جنيه</div>
+        <div class="meta">الحالة: ${item.condition}</div>
+        <div class="meta">المدينة: ${item.city}</div>
+        ${item.verified ? '<div class="verified">✔ بائع موثّق</div>' : ''}
+        <button onclick="alert('سيتم فتح التواصل مع البائع قريباً')">تواصل مع البائع</button>
+        <button class="report" onclick="alert('تم تسجيل البلاغ، شكراً لك')">إبلاغ</button>
+      </div>
+    `).join("");
+  }
+
+  searchEl.addEventListener("input", render);
+  categoryEl.addEventListener("change", render);
+  render();
+</script>
+
+</body>
+</html>
