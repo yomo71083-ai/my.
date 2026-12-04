@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دخول | سوقنا مصر</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #f4f7f5; font-family: Arial, sans-serif; color: #20342b;
+    }
+    main {
+      width: min(400px, calc(100% - 32px)); padding: 28px;
+      background: white; border: 1px solid #e1e8e3; border-radius: 16px;
+      text-align: center; box-shadow: 0 8px 28px #173f3510;
+    }
+    h1 { color: #176b4d; }
+    button {
+      width: 100%; padding: 13px; border: 0; border-radius: 9px;
+      background: #176b4d; color: white; font-size: 16px; cursor: pointer;
+    }
+    #status { min-height: 24px; color: #58645d; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>سوقنا مصر</h1>
+    <p>سجّل دخولك لمتابعة طلباتك.</p>
+    <button id="googleLogin">الدخول باستخدام جوجل</button>
+    <p id="status" role="status"></p>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "ضع_API_KEY_هنا",
+      authDomain: "ضع_AUTH_DOMAIN_هنا",
+      projectId: "ضع_PROJECT_ID_هنا",
+      appId: "ضع_APP_ID_هنا"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    const status = document.getElementById("status");
+
+    document.getElementById("googleLogin").addEventListener("click", async () => {
+      status.textContent = "جارٍ تسجيل الدخول...";
+      try {
+        const result = await signInWithPopup(auth, provider);
+        status.textContent = `تم تسجيل الدخول: ${result.user.displayName}`;
+      } catch (error) {
+        status.textContent = "تعذر تسجيل الدخول. راجع إعدادات Firebase.";
+        console.error(error);
+      }
+    });
+  </script>
+</body>
+</html>
