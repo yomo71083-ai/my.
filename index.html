@@ -24,12 +24,25 @@
       padding: 16px;
       justify-content: center;
     }
-    .controls input, .controls select {
+    .controls input, .controls select, .form-box input, .form-box select, .form-box textarea {
       padding: 8px;
       border: 1px solid #ccc;
       border-radius: 6px;
       font-size: 16px;
+      font-family: inherit;
     }
+    .form-box {
+      background: #fff;
+      margin: 16px;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .form-box h2 { margin-top: 0; font-size: 20px; }
+    .form-box form { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+    .form-box .full { grid-column: 1 / -1; }
+    .form-box input, .form-box select, .form-box textarea { width: 100%; box-sizing: border-box; }
+    .error { color: #a33; font-size: 14px; grid-column: 1 / -1; min-height: 18px; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -46,6 +59,7 @@
     .price { color: #1a7f37; font-weight: bold; font-size: 18px; }
     .meta { font-size: 14px; color: #555; margin: 6px 0; }
     .verified { color: #1f4e79; font-size: 13px; }
+    .desc { font-size: 14px; color: #333; }
     button {
       background: #1f4e79;
       color: #fff;
@@ -54,9 +68,14 @@
       border-radius: 6px;
       cursor: pointer;
       margin-top: 8px;
+      font-family: inherit;
     }
     button.report { background: #a33; }
+    button.submit { grid-column: 1 / -1; padding: 10px; font-size: 16px; }
     .empty { text-align: center; padding: 30px; color: #777; }
+    @media (max-width: 600px) {
+      .form-box form { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -65,6 +84,32 @@
   <h1>سوق القطع المستعملة</h1>
   <p>اشترِ وبِع القطع المستعملة بأمان</p>
 </header>
+
+<div class="form-box">
+  <h2>أضف إعلاناً جديداً</h2>
+  <form id="addForm">
+    <input type="text" id="title" placeholder="اسم القطعة" required>
+    <input type="number" id="price" placeholder="السعر بالجنيه" min="1" required>
+    <select id="newCategory" required>
+      <option value="">اختر التصنيف</option>
+      <option value="car">قطع سيارات</option>
+      <option value="phone">موبايلات</option>
+      <option value="computer">كمبيوتر</option>
+      <option value="home">أجهزة منزلية</option>
+    </select>
+    <select id="condition" required>
+      <option value="">اختر الحالة</option>
+      <option value="جديد غير مستعمل">جديد غير مستعمل</option>
+      <option value="مستعملة بحالة ممتازة">مستعملة بحالة ممتازة</option>
+      <option value="حالة جيدة">حالة جيدة</option>
+      <option value="تحتاج صيانة">تحتاج صيانة</option>
+    </select>
+    <input type="text" id="city" placeholder="المدينة" required>
+    <textarea id="description" class="full" rows="3" placeholder="وصف مختصر للقطعة وأي عيوب موجودة" required></textarea>
+    <div class="error" id="error"></div>
+    <button type="submit" class="submit">نشر الإعلان</button>
+  </form>
+</div>
 
 <div class="controls">
   <input type="text" id="search" placeholder="ابحث عن قطعة...">
@@ -80,17 +125,34 @@
 <div class="grid" id="listings"></div>
 
 <script>
-  // بيانات تجريبية مؤقتاً، وستأتي لاحقاً من قاعدة البيانات
+  const categoryNames = {
+    car: "قطع سيارات",
+    phone: "موبايلات",
+    computer: "كمبيوتر",
+    home: "أجهزة منزلية"
+  };
+
+  // بيانات تجريبية مؤقتاً
   const items = [
-    { id: 1, title: "شاشة لاب توب 15 بوصة", category: "computer", price: 1200, condition: "حالة جيدة", city: "القاهرة", verified: true },
-    { id: 2, title: "بطارية آيفون 11", category: "phone", price: 650, condition: "مستعملة بحالة ممتازة", city: "الإسكندرية", verified: false },
-    { id: 3, title: "فلتر زيت تويota كورولا", category: "car", price: 180, condition: "جديد غير مستعمل", city: "الجيزة", verified: true },
-    { id: 4, title: "موتور غسالة ملابس", category: "home", price: 900, condition: "يعمل بكفاءة", city: "المنصورة", verified: false }
+    { id: 1, title: "شاشة لاب توب 15 بوصة", category: "computer", price: 1200, condition: "حالة جيدة", city: "القاهرة", description: "تعمل بشكل ممتاز بدون خدوش", verified: true },
+    { id: 2, title: "بطارية آيفون 11", category: "phone", price: 650, condition: "مستعملة بحالة ممتازة", city: "الإسكندرية", description: "نسبة الشحن 89%", verified: false },
+    { id: 3, title: "فلتر زيت تويوتا كورولا", category: "car", price: 180, condition: "جديد غير مستعمل", city: "الجيزة", description: "أصلي من الوكالة", verified: true },
+    { id: 4, title: "موتور غسالة ملابس", category: "home", price: 900, condition: "يعمل بكفاءة", city: "المنصورة", description: "تم فحصه ويعمل بدون مشاكل", verified: false }
   ];
+
+  let nextId = items.length + 1;
 
   const listingsEl = document.getElementById("listings");
   const searchEl = document.getElementById("search");
   const categoryEl = document.getElementById("category");
+  const addForm = document.getElementById("addForm");
+  const errorEl = document.getElementById("error");
+
+  function escapeHtml(text) {
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+  }
 
   function render() {
     const q = searchEl.value.trim().toLowerCase();
@@ -108,16 +170,57 @@
 
     listingsEl.innerHTML = filtered.map(item => `
       <div class="card">
-        <h3>${item.title}</h3>
+        <h3>${escapeHtml(item.title)}</h3>
         <div class="price">${item.price} جنيه</div>
-        <div class="meta">الحالة: ${item.condition}</div>
-        <div class="meta">المدينة: ${item.city}</div>
+        <div class="meta">التصنيف: ${categoryNames[item.category]}</div>
+        <div class="meta">الحالة: ${escapeHtml(item.condition)}</div>
+        <div class="meta">المدينة: ${escapeHtml(item.city)}</div>
+        <div class="desc">${escapeHtml(item.description)}</div>
         ${item.verified ? '<div class="verified">✔ بائع موثّق</div>' : ''}
         <button onclick="alert('سيتم فتح التواصل مع البائع قريباً')">تواصل مع البائع</button>
         <button class="report" onclick="alert('تم تسجيل البلاغ، شكراً لك')">إبلاغ</button>
       </div>
     `).join("");
   }
+
+  addForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errorEl.textContent = "";
+
+    const title = document.getElementById("title").value.trim();
+    const price = Number(document.getElementById("price").value);
+    const category = document.getElementById("newCategory").value;
+    const condition = document.getElementById("condition").value;
+    const city = document.getElementById("city").value.trim();
+    const description = document.getElementById("description").value.trim();
+
+    if (title.length < 3) {
+      errorEl.textContent = "اسم القطعة يجب أن يكون 3 أحرف على الأقل";
+      return;
+    }
+    if (!(price > 0)) {
+      errorEl.textContent = "أدخل سعراً صحيحاً أكبر من صفر";
+      return;
+    }
+    if (description.length < 10) {
+      errorEl.textContent = "الوصف يجب أن يكون 10 أحرف على الأقل ليساعد المشتري";
+      return;
+    }
+
+    items.unshift({
+      id: nextId++,
+      title,
+      price,
+      category,
+      condition,
+      city,
+      description,
+      verified: false
+    });
+
+    addForm.reset();
+    render();
+  });
 
   searchEl.addEventListener("input", render);
   categoryEl.addEventListener("change", render);
