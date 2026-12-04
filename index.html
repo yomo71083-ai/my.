@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سوقنا مصر | تسوّق بسهولة</title>
+  <style>
+    :root {
+      --green: #176b4d;
+      --dark: #153c32;
+      --light: #f5f7f6;
+      --text: #202522;
+      --muted: #69736e;
+      --border: #e4e9e6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--light);
+      font-family: Arial, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .topbar {
+      padding: 9px 6%;
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      min-height: 78px;
+      padding: 14px 20px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
+      color: var(--green);
+      font-size: 25px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .search {
+      flex: 1;
+      display: flex;
+      gap: 8px;
+    }
+
+    .search input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fafbfa;
+    }
+
+    .search button, .cart-button, .main-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 17px;
+      color: white;
+      background: var(--green);
+      cursor: pointer;
+    }
+
+    .cart-button {
+      color: var(--green);
+      background: #edf5f0;
+      white-space: nowrap;
+    }
+
+    nav {
+      max-width: 1180px;
+      padding: 0 20px 14px;
+      margin: auto;
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      color: #4e5953;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    nav a:hover { color: var(--green); }
+
+    main {
+      max-width: 1180px;
+      padding: 26px 20px 50px;
+      margin: auto;
+    }
+
+    .hero {
+      min-height: 290px;
+      padding: 38px;
+      border-radius: 18px;
+      color: white;
+      background: linear-gradient(110deg, #153c32, #23815b);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      overflow: hidden;
+    }
+
+    .hero-copy { max-width: 600px; }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 48px); }
+    .hero p { margin: 0 0 22px; line-height: 1.8; color: #e2eee8; }
+
+    .hero .main-button {
+      display: inline-block;
+      color: var(--dark);
+      background: white;
+      font-weight: bold;
+    }
+
+    .hero-art {
+      font-size: clamp(75px, 13vw, 145px);
+      opacity: .95;
+    }
+
+    .section-heading {
+      margin: 34px 0 16px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-heading h2 { margin: 0; font-size: 23px; }
+    .section-heading p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .category {
+      padding: 18px 12px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: white;
+      text-align: center;
+      transition: transform .15s ease;
+    }
+
+    .category:hover { transform: translateY(-3px); }
+    .category span { display: block; margin-bottom: 8px; font-size: 30px; }
+    .category strong { font-size: 15px; }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .product {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: white;
+    }
+
+    .product-image {
+      min-height: 165px;
+      display: grid;
+      place-items: center;
+      background: #edf2ef;
+      font-size: 65px;
+    }
+
+    .product-info { padding: 14px; }
+    .badge {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      color: #245c3c;
+      background: #edf5ef;
+      font-size: 12px;
+    }
+
+    .product h3 { margin: 11px 0 7px; font-size: 16px; }
+    .price { margin: 0 0 13px; color: var(--dark); font-weight: 700; }
+
+    .add-button {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      color: var(--green);
+      background: white;
+      cursor: pointer;
+    }
+
+    .add-button:hover { color: white; background: var(--green); }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 24px;
+      border-radius: 12px;
+      background: white;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 25px 20px;
+      color: #e3ece7;
+      background: var(--dark);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 800px) {
+      .header-inner { flex-wrap: wrap; gap: 12px; }
+      .search { order: 3; flex-basis: 100%; }
+      .categories, .products { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 28px 22px; }
+      .hero-art { font-size: 75px; }
+    }
+
+    @media (max-width: 460px) {
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .products { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .product-image { min-height: 125px; font-size: 48px; }
+      .product-info { padding: 11px; }
+      .hero-art { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">أهلاً بيك في سوقنا مصر — منتجات جديدة ومستعملة في مكان واحد</div>
+
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="#">سوقنا مصر</a>
+
+      <form class="search" id="searchForm">
+        <input id="searchInput" type="search" placeholder="دور على منتج..." aria-label="ابحث عن منتج">
+        <button type="submit">بحث</button>
+      </form>
+
+      <button class="cart-button" type="button">
+        السلة (<span id="cartCount">0</span>)
+      </button>
+    </div>
+
+    <nav aria-label="روابط المتجر">
+      <a href="#categories">الأقسام</a>
+      <a href="#products">كل المنتجات</a>
+      <a href="#used">مستعمل</a>
+      <a href="#about">عن سوقنا مصر</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>اختيارات أكتر، وتسوق أسهل</h1>
+        <p>اكتشف منتجات جديدة ومستعملة بأسعار واضحة وتفاصيل تساعدك تختار.</p>
+        <a class="main-button" href="#products">تسوّق المنتجات</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">🛍️</div>
+    </section>
+
+    <section id="categories">
+      <div class="section-heading">
+        <div>
+          <h2>تسوّق حسب القسم</h2>
+          <p>اختار القسم اللي بتدور عليه</p>
+        </div>
+      </div>
+
+      <div class="categories">
+        <a class="category" href="#products" data-category="إلكترونيات"><span>🎧</span><strong>إلكترونيات</strong></a>
+        <a class="category" href="#products" data-category="أزياء"><span>👕</span><strong>أزياء</strong></a>
+        <a class="category" href="#products" data-category="البيت"><span>🏠</span><strong>البيت</strong></a>
+        <a class="category" href="#products" data-category="إكسسوارات"><span>⌚</span><strong>إكسسوارات</strong></a>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="section-heading">
+        <div>
+          <h2>منتجات مختارة</h2>
+          <p>الأسعار والمنتجات هنا تجريبية لحد ما نضيف منتجاتك الفعلية.</p>
+        </div>
+      </div>
+      <div class="products" id="productList"></div>
+    </section>
+
+    <section class="section-heading" id="used">
+      <div>
+        <h2>تسوّق المستعمل</h2>
+        <p>حالة كل منتج مستعمل موضحة قبل الشراء.</p>
+      </div>
+    </section>
+    <div class="products" id="usedList"></div>
+  </main>
+
+  <footer id="about">
+    <strong>سوقنا مصر</strong><br>
+    متجر واحد لمنتجات جديدة ومستعملة. تفاصيل التوصيل والإرجاع والدفع تُضاف قبل الإطلاق.
+  </footer>
+
+  <script>
+    const products = [
+      { name: "سماعة لاسلكية", category: "إلكترونيات", price: 850, condition: "جديد", icon: "🎧" },
+      { name: "ساعة يد", category: "إكسسوارات", price: 600, condition: "مستعمل — حالة جيدة", icon: "⌚" },
+      { name: "حقيبة يومية", category: "أزياء", price: 450, condition: "جديد", icon: "👜" },
+      { name: "مصباح مكتبي", category: "البيت", price: 300, condition: "مستعمل — حالة ممتازة", icon: "💡" }
+    ];
+
+    let cartCount = 0;
+    let activeCategory = "";
+    let searchTerm = "";
+
+    const productList = document.getElementById("productList");
+    const usedList = document.getElementById("usedList");
+
+    function createCard(product) {
+      const card = document.createElement("article");
+      card.className = "product";
+
+      const image = document.createElement("div");
+      image.className = "product-image";
+      image.textContent = product.icon;
+      image.setAttribute("aria-hidden", "true");
+
+      const info = document.createElement("div");
+      info.className = "product-info";
+
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = product.condition;
+
+      const title = document.createElement("h3");
+      title.textContent = product.name;
+
+      const price = document.createElement("p");
+      price.className = "price";
+      price.textContent = `${product.price} جنيه`;
+
+      const button = document.createElement("button");
+      button.className = "add-button";
+      button.type = "button";
+      button.textContent = "أضف للسلة";
+      button.addEventListener("click", () => {
+        cartCount++;
+        document.getElementById("cartCount").textContent = cartCount;
+      });
+
+      info.append(badge, title, price, button);
+      card.append(image, info);
+      return card;
+    }
+
+    function renderProducts() {
+      productList.replaceChildren();
+      usedList.replaceChildren();
+
+      const filtered = products.filter(product => {
+        const matchesSearch = `${product.name} ${product.category} ${product.condition}`
+          .includes(searchTerm);
+        const matchesCategory = !activeCategory || product.category === activeCategory;
+        return matchesSearch && matchesCategory;
+      });
+
+      const newProducts = filtered.filter(p => p.condition === "جديد");
+      const usedProducts = filtered.filter(p => p.condition !== "جديد");
+
+      if (newProducts.length) newProducts.forEach(p => productList.append(createCard(p)));
+      else productList.innerHTML = '<p class="empty">مفيش منتجات مطابقة حاليًا.</p>';
+
+      if (usedProducts.length) usedProducts.forEach(p => usedList.append(createCard(p)));
+      else usedList.innerHTML = '<p class="empty">مفيش منتجات مستعملة مطابقة حاليًا.</p>';
+    }
+
+    document.getElementById("searchForm").addEventListener("submit", event => {
+      event.preventDefault();
+      searchTerm = document.getElementById("searchInput").value.trim();
+      renderProducts();
+    });
+
+    document.querySelectorAll(".category").forEach(link => {
+      link.addEventListener("click", () => {
+        activeCategory = link.dataset.category;
+        renderProducts();
+      });
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
